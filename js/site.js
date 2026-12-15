@@ -1,8 +1,9 @@
 /* Camp Gan Israel Cherry Hill — shared behavior.
-   Countdown to registration: shows "N days until registration opens on Dec 20",
-   or "Registration is open" once Dec 20 arrives. */
+   Countdown to registration: shows "N days until registration opens on Dec 23",
+   or "Registration is open" once Dec 23 arrives. */
 (function () {
-  var REG_OPEN = new Date(2026, 11, 20); // December 20, 2026, local time
+  var REG_OPEN = new Date(2026, 11, 23); // December 23, 2026, local time
+  var REG_OPEN_TEXT = 'Dec 23';
 
   function updateCountdown() {
     var soon = document.getElementById('count-soon');
@@ -10,7 +11,7 @@
     if (!soon || !open) return;
     var days = Math.ceil((REG_OPEN.getTime() - Date.now()) / 86400000);
     if (days > 0) {
-      soon.querySelector('[data-days]').textContent = days;
+      soon.innerHTML = '<strong data-days>' + days + '</strong> ' + (days === 1 ? 'day' : 'days') + ' until registration opens on ' + REG_OPEN_TEXT;
       soon.hidden = false;
       open.hidden = true;
     } else {
@@ -43,10 +44,16 @@
    To add or rename a menu item, edit NAV below. */
 (function () {
   var NAV = [
-    ['rates.html', 'Rates & Dates'],
+    { label: 'Registration', items: [
+      ['https://www.ultracamp.com/clientlogin.aspx?idCamp=570&campcode=che&lang=en-US', 'Register for 2027'],
+      ['rates.html', 'Dates & rates'],
+      ['https://www.ultracamp.com/clientlogin.aspx?idCamp=570&campcode=che&lang=en-US', 'Make a payment'],
+      ['https://docs.google.com/forms/d/e/1FAIpQLScoH0Prd4uDyWqYfehAj1QcBOC46-5v8OR3dHo7QVuRs8j-sA/viewform', 'Scholarships']
+    ] },
     ['calendars.html', 'Divisions & Calendars'],
     { label: 'Parent Corner', items: [
       ['parent-info.html', 'Parent Corner home'],
+      ['photos.html', 'Weekly photos & memories'],
       ['hours.html', 'Camp hours & pick-up'],
       ['swimming.html', 'Swimming'],
       ['lunch.html', 'Lunch & snacks'],
@@ -56,17 +63,16 @@
       ['lice.html', 'Lice policy'],
       ['parent-info.html#faq', 'FAQs'],
       ['birthday.html', 'Birthday in camp'],
-      ['pioneers.html', 'Pioneer trips'],
-      ['photos.html', 'Photos']
+      ['pioneers.html', 'Pioneer trips']
     ] },
-    { label: 'Staff Zone', items: [
+    { label: 'Join Our Team', items: [
       ['leadership.html', 'Leadership'],
       ['staff-local.html', 'Local staff application'],
       ['staff-apply.html', 'Out-of-town staff application']
       // Hidden from the menu on purpose (send these links to hired staff directly):
       // staff-jobs.html, staff-training.html, staff-signature.html
     ] }
-    // No "More" menu: Register is the button in the header, and About, Donate and
+    // No "More" menu: Register is in the Registration menu, and About, Donate and
     // All forms are linked in the footer of every page (see FOOTER_LINKS below).
   ];
   var FOOTER_LINKS = [['about.html', 'About'], ['donate.html', 'Donate'], ['forms.html', 'All forms']];
