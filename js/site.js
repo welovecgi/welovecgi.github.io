@@ -75,7 +75,7 @@
     // No "More" menu: Register is in the Registration menu, and About, Donate and
     // All forms are linked in the footer of every page (see FOOTER_LINKS below).
   ];
-  var FOOTER_LINKS = [['about.html', 'About'], ['donate.html', 'Donate'], ['forms.html', 'All forms']];
+  var FOOTER_LINKS = [['donate.html', 'Donate'], ['forms.html', 'All forms']];
   document.querySelectorAll('.site-footer .footer-links').forEach(function (box) {
     var first = box.firstChild;
     FOOTER_LINKS.forEach(function (l) {
