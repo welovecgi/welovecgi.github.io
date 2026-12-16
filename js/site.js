@@ -65,8 +65,8 @@
       ['birthday.html', 'Birthday in camp'],
       ['pioneers.html', 'Pioneer trips']
     ] },
-    { label: 'Join Our Team', items: [
-      ['leadership.html', 'Leadership'],
+    { label: 'Our Team', items: [
+      ['leadership.html', 'Our leadership'],
       ['staff-local.html', 'Local staff application'],
       ['staff-apply.html', 'Out-of-town staff application']
       // Hidden from the menu on purpose (send these links to hired staff directly):
