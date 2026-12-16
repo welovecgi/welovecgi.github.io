@@ -45,7 +45,7 @@
 (function () {
   var NAV = [
     { label: 'Registration', items: [
-      ['https://www.ultracamp.com/clientlogin.aspx?idCamp=570&campcode=che&lang=en-US', 'Register for 2027'],
+      ['register.html', 'Register for 2027'],
       ['rates.html', 'Dates & rates'],
       ['https://www.ultracamp.com/clientlogin.aspx?idCamp=570&campcode=che&lang=en-US', 'Make a payment'],
       ['scholarship.html', 'Scholarships']
@@ -239,4 +239,13 @@
     }).observe(reel.parentNode);
   }
   start();
+})();
+
+/* Every "Register" button on the site goes to the friendly register page first
+   (which then links to UltraCamp). "Make a payment" and parent login still go straight to UltraCamp. */
+(function () {
+  if (/register\.html$|\/register$/.test(location.pathname)) return;
+  document.querySelectorAll('a[href*="ultracamp.com"]').forEach(function (a) {
+    if (/^\s*register/i.test(a.textContent)) a.setAttribute('href', 'register.html');
+  });
 })();
