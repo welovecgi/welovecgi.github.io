@@ -1249,3 +1249,17 @@ details.qa:not([open]):active { transform: scale(0.99); transition-duration: 80m
                   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='30' viewBox='0 0 240 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0h240v8c-30 0-30 20-60 20S150 8 120 8 90 28 60 28 30 8 0 8z'/%3E%3C/svg%3E") bottom / 240px 30px repeat-x;
   }
 }
+
+/* Register page: small "secure" badge */
+.uc-badge { display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.75); border:1.5px solid rgba(31,42,48,.1); font-size:14px; font-weight:600; color:var(--ink); }
+.big-steps li span { color: var(--muted); font-size: 16px; }
+/* Register buttons that go to the register page keep the sun arrow */
+a.btn[href="register.html"] { gap: 12px; padding-right: 8px; }
+a.btn[href="register.html"]::after {
+  content: ""; flex: none; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231F2A30' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat;
+  transition: transform 260ms var(--ease);
+}
+a.btn-sm[href="register.html"]::after, .card a.btn[href="register.html"]::after { width: 30px; height: 30px; background-size: 14px; }
+.card a.btn[href="register.html"] { padding-right: 7px; }
+a.btn[href="register.html"]:hover::after { transform: translateX(3px) rotate(-45deg); }
