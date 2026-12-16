@@ -48,7 +48,7 @@
       ['https://www.ultracamp.com/clientlogin.aspx?idCamp=570&campcode=che&lang=en-US', 'Register for 2027'],
       ['rates.html', 'Dates & rates'],
       ['https://www.ultracamp.com/clientlogin.aspx?idCamp=570&campcode=che&lang=en-US', 'Make a payment'],
-      ['https://docs.google.com/forms/d/e/1FAIpQLScoH0Prd4uDyWqYfehAj1QcBOC46-5v8OR3dHo7QVuRs8j-sA/viewform', 'Scholarships']
+      ['scholarship.html', 'Scholarships']
     ] },
     ['calendars.html', 'Divisions & Calendars'],
     { label: 'Parent Corner', items: [
