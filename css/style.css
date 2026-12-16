@@ -445,7 +445,7 @@ ol.big-steps strong { font-family: Fredoka, Rubik, sans-serif; font-size: 20px; 
 .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .f-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .f-field label, .f-group legend { font-weight: 600; color: var(--ink); font-size: 16px; }
-.cgi-form input[type=text], .cgi-form input[type=email], .cgi-form input[type=tel], .cgi-form input[type=date], .cgi-form select, .cgi-form textarea {
+.cgi-form input[type=text], .cgi-form input[type=email], .cgi-form input[type=tel], .cgi-form input[type=date], .cgi-form input[type=number], .cgi-form select, .cgi-form textarea {
   width: 100%; min-height: 50px; padding: 12px 14px; border: 2px solid #C9DCEA; border-radius: 12px; font: inherit; color: var(--ink); background: var(--white);
 }
 .cgi-form input:focus, .cgi-form select:focus, .cgi-form textarea:focus { outline: none; border-color: var(--lake); box-shadow: 0 0 0 3px rgba(23,113,174,0.18); }
