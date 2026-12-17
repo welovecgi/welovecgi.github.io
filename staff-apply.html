@@ -40,7 +40,7 @@
 </section><section class="section">
   <div class="wrap">
 <div class="f-wrap">
-<form class="cgi-form" data-form="Staff application" data-thanks="Thank you for applying! We'll be in touch with a link to the full application.">
+<form class="cgi-form" data-form="Staff application" data-thanks="Thank you! Your short application was received.">
 <h2 class="f-title">Start your application</h2>
 <p class="f-hint">Fill out the short form below. Items marked <span class="req">*</span> are required.</p>
 <div class="f-row"><div class="f-field"><label for="firstName">First name <span class="req">*</span></label><input type="text" id="firstName" name="firstName" required autocomplete="given-name"></div><div class="f-field"><label for="lastName">Last name <span class="req">*</span></label><input type="text" id="lastName" name="lastName" required autocomplete="family-name"></div></div>
@@ -50,6 +50,7 @@
 <div class="f-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div><button class="btn btn-lake press" type="submit">Submit</button></div>
 <div class="f-status" data-status role="status" hidden></div>
+<div class="f-hint" id="full-link" hidden><strong>Next step:</strong> please complete the <a href="staff-apply-full.html">full application</a> with detailed information.</div>
 </form>
 </div>
   </div>
@@ -84,5 +85,9 @@
 <script src="js/site.js"></script>
 <script src="js/content.js"></script>
 <script src="js/forms.js"></script>
+<script>
+(function(){var s=document.querySelector('[data-status]'),l=document.getElementById('full-link');if(!s||!l)return;new MutationObserver(function(){if(!s.hidden&&!s.classList.contains('error')){l.hidden=false;}}).observe(s,{attributes:true,childList:true,characterData:true,subtree:true});})();
+</script>
+
 </body>
 </html>
