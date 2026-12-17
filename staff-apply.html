@@ -50,11 +50,9 @@
 <div class="f-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div><button class="btn btn-lake press" type="submit">Submit</button></div>
 <div class="f-status" data-status role="status" hidden></div>
-<div class="f-hint" id="full-link" hidden><strong>Next step:</strong> please complete the <a href="staff-apply-full.html">full application</a> with detailed information.</div>
 </form>
 </div>
   </div>
-</section>
 </main>
 
 <footer class="site-footer">
@@ -85,9 +83,6 @@
 <script src="js/site.js"></script>
 <script src="js/content.js"></script>
 <script src="js/forms.js"></script>
-<script>
-(function(){var s=document.querySelector('[data-status]'),l=document.getElementById('full-link');if(!s||!l)return;new MutationObserver(function(){if(!s.hidden&&!s.classList.contains('error')){l.hidden=false;}}).observe(s,{attributes:true,childList:true,characterData:true,subtree:true});})();
-</script>
 
 </body>
 </html>
