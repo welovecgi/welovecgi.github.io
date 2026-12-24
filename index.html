@@ -34,7 +34,26 @@
 <div class="hero-wrap">
 <section class="hero">
   <img class="hero-bg" src="images/group-photo.jpg" alt="" aria-hidden="true">
-  <div class="hero-fade"><img src="images/two-boys.jpg" alt="Two smiling CGI campers in matching blue shirts, one giving a thumbs up"></div>
+  <div class="hero-fade"><img src="images/two-boys.jpg" alt="Two smiling CGI campers in matching blue shirts, one giving a thumbs up"><img class="hf-right" src="images/hero-girls-blueberries.jpg" alt="Three smiling Pioneer girls in CGI shirts holding boxes of blueberries they picked"><img class="hf-right" src="images/hero-kiddy-pool.jpg" alt="Smiling Kiddy Campers in goggles at the edge of the pool"><img src="images/hero-swim.jpg" alt="Campers in swim caps and goggles smiling in the pool"></div>
+  <script>
+  /* Top photos: each one shows for SECONDS, then the next blends in. To add a photo,
+     add another <img> inside hero-fade above. */
+  (function () {
+    var SECONDS = 5;
+    var imgs = document.querySelectorAll('.hero-fade img');
+    if (imgs.length < 2) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0;
+    setTimeout(function () {
+      imgs[0].style.animation = 'none'; // let the first photo fade out too, so photos never show through each other
+      setInterval(function () {
+        i = (i + 1) % imgs.length;
+        imgs[0].classList.toggle('off', i !== 0);
+        for (var k = 1; k < imgs.length; k++) imgs[k].classList.toggle('on', k === i);
+      }, SECONDS * 1000);
+    }, 1500);
+  })();
+  </script>
   <div class="hero-inner">
     <div class="hero-text">
       <h1 class="in" data-text="hero_title">The Summer of a Lifetime</h1>
