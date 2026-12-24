@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Rubik:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261224">
 </head>
 <body>
 
@@ -39,19 +39,19 @@
   /* Top photos: each one shows for SECONDS, then the next blends in. To add a photo,
      add another <img> inside hero-fade above. */
   (function () {
-    var SECONDS = 5;
+    var SECONDS = 3;
     var imgs = document.querySelectorAll('.hero-fade img');
     if (imgs.length < 2) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var i = 0;
-    setTimeout(function () {
-      imgs[0].style.animation = 'none'; // let the first photo fade out too, so photos never show through each other
-      setInterval(function () {
-        i = (i + 1) % imgs.length;
-        imgs[0].classList.toggle('off', i !== 0);
-        for (var k = 1; k < imgs.length; k++) imgs[k].classList.toggle('on', k === i);
-      }, SECONDS * 1000);
-    }, 1500);
+    function next() {
+      i = (i + 1) % imgs.length;
+      imgs[0].classList.toggle('off', i !== 0);
+      for (var k = 1; k < imgs.length; k++) imgs[k].classList.toggle('on', k === i);
+    }
+    // once the first photo has faded in, let it fade out too, so photos never show through each other
+    setTimeout(function () { imgs[0].style.animation = 'none'; }, 1300);
+    setTimeout(function () { next(); setInterval(next, SECONDS * 1000); }, SECONDS * 1000);
   })();
   </script>
   <div class="hero-inner">
