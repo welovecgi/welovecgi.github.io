@@ -16,7 +16,7 @@
       open.hidden = true;
     } else {
       soon.hidden = true;
-      open.hidden = false;
+      open.hidden = true; // "Registration is open" strip turned off (Dec 2026)
     }
   }
 
@@ -247,5 +247,181 @@
   if (/register\.html$|\/register$/.test(location.pathname)) return;
   document.querySelectorAll('a[href*="ultracamp.com"]').forEach(function (a) {
     if (/^\s*register/i.test(a.textContent)) a.setAttribute('href', 'register.html');
+  });
+})();
+
+/* ---------- Site search ----------
+   A small Search button in the blue top bar opens a search box. Results come from
+   js/search-index.js (built from the public pages; staff pages are left out). */
+(function () {
+  var bar = document.querySelector('.topbar .wrap');
+  if (!bar) return;
+  var ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
+  var css = document.createElement('style');
+  css.textContent =
+    '.topbar .search-btn{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;font:inherit;color:#fff;background:rgba(255,255,255,0.16);padding:3px 12px;border-radius:999px;line-height:inherit}' +
+    '.topbar .search-btn:hover{background:rgba(255,255,255,0.28)}' +
+    '.topbar a[href="communication.html"]{background:rgba(255,255,255,0.16);padding:3px 12px;border-radius:999px}' +
+    '.topbar .search-btn svg{width:15px;height:15px}' +
+    '@media (max-width:600px){.topbar .search-btn{padding:4px 8px}.topbar .search-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}' +
+    '.topbar a,.topbar .search-btn{white-space:nowrap}' +
+    '@media (max-width:390px){.topbar .wrap{gap:7px;font-size:13px}.topbar a[href="communication.html"]{padding:3px 10px}}' +
+    '.topbar{position:relative}.tb-bh{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:600 13px Arial,"Noto Sans Hebrew",sans-serif;color:rgba(255,255,255,.85);letter-spacing:0;pointer-events:none}' +
+    '@media (max-width:600px){.topbar .wrap{padding-right:30px}.tb-bh{right:7px;font-size:10px;opacity:.9}}' +
+    '.srch-top input::-webkit-search-cancel-button{display:none}' +
+    '.srch{position:fixed;inset:0;z-index:100;display:none;background:rgba(15,40,60,.45);padding:5vh 16px 16px}' +
+    '.srch.open{display:block}' +
+    '.srch-box{max-width:640px;margin:0 auto;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;max-height:88vh}' +
+    '.srch-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(31,42,48,.1)}' +
+    '.srch-top svg{color:var(--lake);flex:none}' +
+    '.srch-top input{flex:1;min-width:0;border:0;outline:0;font:500 18px Rubik,system-ui,sans-serif;color:var(--ink);background:none;padding:6px 0}' +
+    '.srch-x{border:0;background:#F1F4F6;border-radius:999px;width:36px;height:36px;font-size:20px;line-height:1;color:var(--muted);cursor:pointer;flex:none}' +
+    '.srch-list{overflow:auto;padding:6px 8px 10px}' +
+    '.srch-list a{display:block;padding:12px 12px;border-radius:14px;text-decoration:none;color:var(--ink)}' +
+    '.srch-list a:hover,.srch-list a.sel{background:#FFF4D6}' +
+    '.srch-list b{display:block;font:600 17px Fredoka,Rubik,sans-serif;color:var(--lake-dark)}' +
+    '.srch-list small{display:block;margin-top:3px;font-size:14.5px;line-height:1.45;color:var(--muted)}' +
+    '.srch-list mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}' +
+    '.srch-msg{padding:16px 12px;color:var(--muted);font-size:15.5px}' +
+    '.srch-msg a{display:inline;padding:0;color:var(--lake)}' +
+    '.srch-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
+    '.srch-tags button{border:1.5px solid rgba(23,113,174,.3);background:#fff;border-radius:999px;padding:6px 12px;font:500 14.5px Rubik,sans-serif;color:var(--lake-dark);cursor:pointer}';
+  document.head.appendChild(css);
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'search-btn';
+  btn.setAttribute('aria-label', 'Search the website');
+  btn.innerHTML = ICON + '<span>Search</span>';
+  bar.appendChild(btn);
+  // B"H in the top-right corner of the blue bar
+  if (!document.querySelector('.tb-bh')) {
+    var bh = document.createElement('span');
+    bh.className = 'tb-bh'; bh.lang = 'he'; bh.dir = 'rtl'; bh.textContent = '\u05D1\u05F4\u05D4';
+    bar.parentNode.appendChild(bh);
+  }
+
+  var box = document.createElement('div');
+  box.className = 'srch';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'Search the website');
+  box.innerHTML = '<div class="srch-box"><div class="srch-top">' + ICON +
+    '<input type="search" placeholder="Search the website" aria-label="Search the website" autocomplete="off">' +
+    '<button type="button" class="srch-x" aria-label="Close search">&times;</button></div><div class="srch-list"></div></div>';
+  document.body.appendChild(box);
+  var input = box.querySelector('input'), list = box.querySelector('.srch-list');
+  var TAGS = ['Dates & rates', 'Hot lunch', 'Camp hours', 'Bus', 'Swimming', 'Scholarship'];
+  var SYN = { price: 'rates', prices: 'rates', cost: 'rates', costs: 'rates', tuition: 'rates', fee: 'rates', fees: 'rates', pay: 'payment',
+    bus: 'transportation', busing: 'transportation', food: 'lunch', snack: 'snacks', pool: 'swim', swimming: 'swim',
+    time: 'hours', times: 'hours', pickup: 'pick-up', dropoff: 'drop-off', phone: 'contact', email: 'contact', job: 'staff', jobs: 'staff', work: 'staff' };
+  var data = null, loading = false, sel = -1;
+
+  function load(cb) {
+    if (data) return cb();
+    if (window.CGI_SEARCH) { data = window.CGI_SEARCH; return cb(); }
+    if (loading) return;
+    loading = true;
+    var s = document.createElement('script');
+    s.src = 'js/search-index.js?v=' + (new Date().toISOString().slice(0, 10));
+    s.onload = function () { data = window.CGI_SEARCH || []; cb(); };
+    s.onerror = function () { list.innerHTML = '<div class="srch-msg">Search isn\u2019t available right now.</div>'; };
+    document.head.appendChild(s);
+  }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function norm(s) { return String(s).toLowerCase().replace(/[\u2019']/g, "'"); }
+  function words(q) {
+    return norm(q).split(/[^a-z0-9\u0590-\u05ff'-]+/).filter(function (w) { return w.length > 1 || /\d/.test(w); });
+  }
+  function hl(text, ws) {
+    var out = esc(text);
+    ws.forEach(function (w) {
+      var re = new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&') + ')', 'gi');
+      out = out.replace(re, '<mark>$1</mark>');
+    });
+    return out;
+  }
+  function snippet(text, w) {
+    var i = norm(text).indexOf(w);
+    if (i < 0) return text.slice(0, 140) + (text.length > 140 ? '\u2026' : '');
+    var a = Math.max(0, i - 60), b = Math.min(text.length, i + 100);
+    while (a > 0 && text[a] !== ' ') a--;
+    return (a > 0 ? '\u2026' : '') + text.slice(a, b).trim() + (b < text.length ? '\u2026' : '');
+  }
+  function search(q) {
+    var ws = words(q);
+    if (!ws.length) return null;
+    var res = [];
+    data.forEach(function (p) {
+      var t = norm(p.t), d = norm(p.d), x = norm(p.x), score = 0, ok = true, first = null;
+      ws.forEach(function (w) {
+        var alt = SYN[w], hit = 0;
+        [w, alt].forEach(function (k) {
+          if (!k) return;
+          if (t.indexOf(k) > -1) hit += 12;
+          if (d.indexOf(k) > -1) hit += 5;
+          p.h.forEach(function (h) { if (norm(h[0]).indexOf(k) > -1) hit += 4; });
+          var c = x.split(k).length - 1;
+          if (c) { hit += Math.min(c, 6); if (first === null) first = k; }
+        });
+        if (!hit) ok = false; else score += hit;
+      });
+      if (ok) res.push({ p: p, s: score, f: first || ws[0] });
+    });
+    res.sort(function (a, b) { return b.s - a.s; });
+    return { ws: ws, res: res.slice(0, 8) };
+  }
+  function render() {
+    var q = input.value.trim();
+    sel = -1;
+    if (!q) {
+      list.innerHTML = '<div class="srch-msg">Popular searches<div class="srch-tags">' +
+        TAGS.map(function (t) { return '<button type="button">' + esc(t) + '</button>'; }).join('') + '</div></div>';
+      list.querySelectorAll('.srch-tags button').forEach(function (b) {
+        b.addEventListener('click', function () { input.value = b.textContent; render(); input.focus(); });
+      });
+      return;
+    }
+    if (!data) { list.innerHTML = '<div class="srch-msg">Loading\u2026</div>'; return; }
+    var r = search(q);
+    if (!r || !r.res.length) {
+      list.innerHTML = '<div class="srch-msg">Nothing found for \u201c' + esc(q) + '\u201d. Try another word, or <a href="communication.html">ask us</a>.</div>';
+      return;
+    }
+    var allw = r.ws.concat(r.ws.map(function (w) { return SYN[w]; }).filter(Boolean));
+    list.innerHTML = r.res.map(function (o) {
+      var txt = o.p.d && norm(o.p.d).indexOf(o.f) > -1 ? o.p.d : snippet(o.p.x, o.f);
+      return '<a href="' + esc(o.p.u) + '"><b>' + hl(o.p.t, allw) + '</b><small>' + hl(txt, allw) + '</small></a>';
+    }).join('');
+  }
+  function open() {
+    box.classList.add('open');
+    document.documentElement.style.overflow = 'hidden';
+    input.value = '';
+    render();
+    load(render);
+    setTimeout(function () { input.focus(); }, 30);
+  }
+  function close() {
+    box.classList.remove('open');
+    document.documentElement.style.overflow = '';
+    btn.focus();
+  }
+  btn.addEventListener('click', open);
+  box.querySelector('.srch-x').addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', function (e) {
+    var links = list.querySelectorAll('a[href]:not(.srch-msg a)');
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!links.length) return;
+      sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+      links.forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
+    }
+    if (e.key === 'Enter') {
+      var a = links[sel >= 0 ? sel : 0];
+      if (a) { e.preventDefault(); location.href = a.getAttribute('href'); }
+    }
   });
 })();
